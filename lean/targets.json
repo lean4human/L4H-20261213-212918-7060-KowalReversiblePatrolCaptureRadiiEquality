@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "26ee2a94cc934b22abcb809705d52b4146a1b2b4759bd5fb7d7cdacaf1e350b4",
-      "source": {
-        "revision": "3fa8ee40e0b0915c5481e08ab562dc9f0e5597f6",
-        "path": "README.md",
-        "sha256": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3",
-        "authors": [
-          "Wit Kowal"
-        ],
-        "locator": "Section Four, opening paragraph, question on equality of the two minimum capture radii.",
-        "prior_credit": "Wit Kowal posed the question in the cited version. Trureturing supplies a formal counterexample on a nine-vertex tree with four arms of length two."
-      },
       "reading": {
         "en": {
           "statement": "In Kowal’s reversible-patrol game, write $\\tilde{\\rho}(G)$ for the minimum capture radius at which the cop can guarantee eventual capture, and $\\tilde{\\rho}_1(G)$ for the minimum radius at which the cop can achieve eventual capture with probability $1$ for each legal robber strategy. Is it true that every finite tree $G$ satisfies\n\n$$\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor=\\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\\quad\\Longrightarrow\\quad\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)?$$",
@@ -35,7 +23,43 @@
           "title": "取整后三叉树参数相等的树上两种最小捕获半径的相等性",
           "value": "此题检验取整后的三叉树参数能否判定私有随机性何时会降低树上的最小捕获半径。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A path has no triod and both parameters are zero. Radius zero permits coincidence capture at placement or after a move. The odd-size rounded-equality case remains within the universal statement.",
+        "correspondence": {
+          "conclusion": "The universal claim concludes that the almost-sure minimum radius equals the sure minimum radius for every tree satisfying the rounded condition.",
+          "correspondence": "The frozen English manuscript and both decoded translations express the same conditional equality. The Lean proposition places the rounding condition before the equality and uses separate sure and almost-sure predicates.",
+          "definitions": "The frozen triod definitions follow Sections One and Three. The play predicates follow the reversible-patrol rules in Section One, including the observed history and both capture checkpoints in a round.",
+          "hypotheses": "The domain is finite simple trees. The triod parameters are exact extrema, their halves rounded down agree, and the radii are the least attainable values for the respective notions of capture.",
+          "reviewer": "site-review-3HunWwiBNl2Mk7jPLEUSutVUyx7_1wPI89j7s2N2TFU",
+          "scope": "The review covers Kowal’s Section Four equality question. Section Six separately asks about bound tightness, exact almost-sure radii on trees, and the two radii on other graph classes.",
+          "source_statement": "The opening paragraph of Section Four of Wit Kowal’s third arXiv version asks whether the two minimum capture radii agree for trees with equal rounded triod parameters."
+        },
+        "dependencies": "The target uses Mathlib for finite simple graphs, distance, least elements and probability. The comparison uses Kowal’s fixed source and the two fixed Trureturing declarations for the model and negation.",
+        "domains": "The vertex type is finite with decidable equality and adjacency, and the graph is a simple tree. Radii, indices, distances and triod parameters are natural numbers.",
+        "evidence": {
+          "audit_sha256": "3001137fc35e8c90a67ae1670e39317f10f9035014ab4dbc75fbb28eeabcbee0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c227f76abdce8f12de50a98a143928ec9e397e8ee9d028f119745ba65a2cfe33"
+        },
+        "nonvacuity": "A finite tree has an attainable radius for each notion because its vertices are within a finite distance from any chosen starting cop vertex. The four-arm tree realizes the rounded equality with distinct least radii.",
+        "preparer": "site-publication-3fa8ee40e0b0915c5481e08ab562dc9f0e5597f6",
+        "reviewer": "site-review-3HunWwiBNl2Mk7jPLEUSutVUyx7_1wPI89j7s2N2TFU",
+        "source_sha256": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3",
+        "target_digest": "26ee2a94cc934b22abcb809705d52b4146a1b2b4759bd5fb7d7cdacaf1e350b4"
+      },
+      "source": {
+        "authors": [
+          "Wit Kowal"
+        ],
+        "locator": "Section Four, opening paragraph, question on equality of the two minimum capture radii.",
+        "path": "README.md",
+        "prior_credit": "Wit Kowal posed the question in the cited version. Trureturing supplies a formal counterexample on a nine-vertex tree with four arms of length two.",
+        "revision": "3fa8ee40e0b0915c5481e08ab562dc9f0e5597f6",
+        "sha256": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3"
+      },
+      "state": "ready",
+      "target_digest": "26ee2a94cc934b22abcb809705d52b4146a1b2b4759bd5fb7d7cdacaf1e350b4"
     }
   }
 }

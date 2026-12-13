@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A degree-three center has positive distance to each leaf. Paths have no such induced subtree and are handled by the separate zero convention.",
+      "clause": "induced-triod-and-size",
+      "conclusion": "Every center-to-leaf distance is at least the proposed size and an attaining leaf gives exactly that size.",
+      "definitions": "The induced graph is a tree with exactly three leaves and exactly one degree-three vertex. Size is the minimum induced graph distance from its center to a leaf.",
+      "dependencies": "SimpleGraph.induce supplies the subtree graph, finite neighbor counts determine degrees, and the induced tree supplies connected distances.",
+      "hypotheses": "The enclosing graph is finite and a tree. Induced degrees count neighbors only inside the chosen vertex set, and the center belongs to that set.",
+      "nonvacuity": "An induced star with three leaves has a center and three branches of length one, so these predicates admit a concrete triod.",
+      "quantifiers": "The triod predicates range over finite vertex sets and a center in the induced graph. The length comparison ranges over every induced leaf and has a leaf witness.",
+      "scope_and_credit": "Kowal defines triods and triod size in Section One, subsection Two. The freeze uses these definitions in the finite-tree domain of Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A triod covering all ambient vertices has eccentricity zero. A vertex outside a triod in a tree has positive distance to the triod.",
+      "clause": "ambient-triod-eccentricity",
+      "conclusion": "The coverage bound and the witness to the opposite bound give the exact eccentricity of the selected triod.",
+      "definitions": "Distances in this predicate are measured in the ambient graph. The two bounds characterize the maximum of the nearest-triod distances.",
+      "dependencies": "SimpleGraph.dist supplies ambient distances. Section One, subsection Two, Definition Two gives the distance to a subgraph and its eccentricity.",
+      "hypotheses": "The tree is finite and connected, and an induced triod contains its center and leaves, giving nonempty domains for both extrema.",
+      "nonvacuity": "The finite nonempty ambient graph and triod allow both the nearest distances and their maximum to be attained.",
+      "quantifiers": "For every ambient vertex there is a triod vertex at distance at most the candidate. Some ambient vertex has distance at least the candidate to each triod vertex.",
+      "scope_and_credit": "This is the eccentricity of a triod as an ambient subgraph. The minimization over maximum-size triods belongs to the following parameter clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite tree without a triod is a path, including a single vertex. The path convention agrees with the first paragraph of Section Three.",
+      "clause": "extremal-triod-parameters",
+      "conclusion": "The witness and the two ordered comparisons specify the largest attainable size and the least eccentricity at that size.",
+      "definitions": "The size parameter maximizes the shortest-branch length. The eccentricity parameter minimizes ambient eccentricity among triods attaining that size.",
+      "dependencies": "This uses the induced triod, size and ambient eccentricity predicates. The tree hypothesis guarantees connectivity and the path characterization.",
+      "hypotheses": "With a triod present the two values are attained on a single maximum-size triod. With no triod the separate disjunct forces both values to be zero.",
+      "nonvacuity": "A vertex of degree at least three in a tree gives a triod using three neighbors. Finiteness gives an attained optimum in each stage over the relevant nonempty family.",
+      "quantifiers": "The first bound compares sizes over every induced triod. The second compares eccentricities over every induced triod whose size equals the chosen maximum.",
+      "scope_and_credit": "Kowal defines the global size in Section One, subsection Two, and the restricted minimum eccentricity at the beginning of Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the cop may wait or step forward, and at the final index the cop may wait or step back. A length-zero patrol can wait indefinitely.",
+      "clause": "patrol-and-observable-robber",
+      "conclusion": "The robber moves first each round using observed cop vertices and remembered robber vertices. Along the fixed walk the cop may stay or change the index by one.",
+      "definitions": "The robber strategy consumes the two vertex lists in reverse chronological order. Its response uses the old lists before the new cop vertex is prepended.",
+      "dependencies": "The history recursion starts with the observed cop vertex and the chosen robber vertex in the capture predicate. A strategy may be chosen with knowledge of the announced walk.",
+      "hypotheses": "The announced walk is fixed for a chosen cop policy, and both capture predicates require consecutive walk vertices to be adjacent. The cop trace avoids any dependence on robber observations.",
+      "nonvacuity": "The robber can always stay, including on histories outside the realized play. Every fixed patrol admits the constant zero index trace.",
+      "quantifiers": "A patrol is fixed before play and every trace starts at index zero. Every successive cop index is a legal step, and each robber response on a history with a current vertex is a legal graph move.",
+      "scope_and_credit": "Section One, subsection Three gives the information and turn rules. The cop index and randomness do not appear in a robber strategy input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With horizon zero the placement check is still available. Radius zero captures exactly when the two vertices coincide at a checkpoint.",
+      "clause": "capture-checkpoints",
+      "conclusion": "An at-most-radius event at any of the specified checkpoints is precisely a capture within the stated horizon convention.",
+      "definitions": "A round tests the new robber position against the previous cop vertex and against the next cop vertex. Placement tests the two starting vertices.",
+      "dependencies": "The checkpoints use the robber-history recursion and ambient graph distance. The initial history records the announced cop start and the chosen robber start.",
+      "hypotheses": "The radius is a nonnegative integer and distances are the graph distances in the ambient connected tree. The comparison allows equality at the radius.",
+      "nonvacuity": "If the robber selects the initial cop vertex, capture already occurs at placement, independently of all later legal moves.",
+      "quantifiers": "A natural horizon allows capture on placement, or in some round strictly before the horizon, at either checkpoint in that round.",
+      "scope_and_credit": "Kowal states in Section One, subsection Three that capture occurs whenever distance is at most the radius, including between successive players’ moves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The horizon may be zero for placement capture. A stationary patrol at a fixed vertex already works when the radius covers the whole tree.",
+      "clause": "sure-capture",
+      "conclusion": "At a sure radius there is a fixed choice of walk and trace guaranteeing eventual capture against all legal robber play.",
+      "definitions": "SureAt is membership in the set of radii permitting unconditional eventual capture. The least member of this set is selected in the final proposition.",
+      "dependencies": "The least radius uses the legal strategy, patrol, and capture predicates. The final IsLeast condition requires the radius to be feasible and minimal.",
+      "hypotheses": "The cop receives no robber observation and a fixed trace is available independently of the robber. An unconditional winning policy could use any one of its legal realizations.",
+      "nonvacuity": "In a finite nonempty tree the maximum distance from a chosen start is finite. This radius catches every initial robber vertex and witnesses a nonempty radius set.",
+      "quantifiers": "One finite walk and legal cop trace must work for every legal observed robber strategy and every start. The finite capture horizon may depend on the strategy and start.",
+      "scope_and_credit": "Kowal defines the sure radius in Sections One and Two. Theorem Two gives the formula for the sure radius in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A deterministic trace can be represented by a one-point probability space. The probability-one condition permits a null set of evading realizations for each fixed strategy.",
+      "clause": "almost-sure-capture",
+      "conclusion": "For each legal robber strategy, eventual capture has probability one. The least such radius is selected by IsLeast in the final proposition.",
+      "definitions": "AlmostSureAt uses a measurable process of legal cop index traces under a probability measure and a finite capture time on almost every realization.",
+      "dependencies": "MeasureTheory provides the probability measure and almost-everywhere quantifier. The capture and legality predicates have the same timing and observation rules as sure play.",
+      "hypotheses": "The robber observes physical vertices and remembers its own history. Its legal strategy does not take the private sample or the cop index as input.",
+      "nonvacuity": "A sufficiently large radius captures every initial vertex even with a constant trace, so the feasible almost-sure radius set is nonempty.",
+      "quantifiers": "A single walk and probability law are chosen before every robber strategy and start. Almost-everywhere capture is asserted separately for each fixed legal strategy and starting vertex.",
+      "scope_and_credit": "Section Three defines the probability-one radius and proves its upper bound. The fixed upstream counterexample uses precisely this almost-sure quantifier order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Paths have both triod parameters zero. The source also includes the odd-size case where eccentricity is smaller by one. The single counterexample lies in the equal-parameter case.",
+      "clause": "rounded-hypothesis-and-radius-equality",
+      "conclusion": "The conclusion is equality of the almost-sure and sure minimum radii under the equality of the rounded parameters. The target states the affirmative universal claim.",
+      "definitions": "The natural variables size and ecc represent the maximum triod size and restricted minimum eccentricity. Natural division by two computes both floors.",
+      "dependencies": "The target combines the previous definitions and natural-number division with IsLeast. The source uses Theorems Two and Three to motivate the remaining case in Section Four.",
+      "hypotheses": "The implication assumes that the graph is a tree, that the triod parameters are exact, that the rounding equality holds, and that the two selected radii are least feasible values.",
+      "nonvacuity": "Finite tree radii have least feasible values because a large placement radius works. The upstream four-arm tree has both triod parameters two and hence meets the rounded premise.",
+      "quantifiers": "The claim ranges over all finite simple trees and all witnessed parameter and least-radius values. It asserts equality for each tree satisfying the rounded-parameter condition.",
+      "scope_and_credit": "Wit Kowal posed the question in Section Four. Trureturing refutes its universal equality with a nine-vertex tree having sure radius one and almost-sure radius zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c227f76abdce8f12de50a98a143928ec9e397e8ee9d028f119745ba65a2cfe33",
+  "repository": "lean4human/L4H-20261213-212918-7060-KowalReversiblePatrolCaptureRadiiEquality",
+  "reviewer_operation": "site-review-3HunWwiBNl2Mk7jPLEUSutVUyx7_1wPI89j7s2N2TFU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the complete Section Four question and its definitions in Sections One and Three. They account for finite trees and the path convention, both triod extrema and the ambient distance, legal reversible patrol and observable robber play, every capture checkpoint, each radius and its minimum, the rounded-parameter antecedent, and the equality conclusion. Kowal posed the question and the pinned Trureturing declaration refutes the affirmative universal statement.",
+  "source_digest": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3",
+  "target_id": "proposition"
+}
