@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An induced triod $T$ of $G$ is an induced subtree with three leaves and a unique vertex of degree three. Its size $\\ell_3(T)$ is the length in edges of its shortest branch from that vertex to a leaf.",
+      "id": "induced-triod-and-size",
+      "lean_fragment": "def kowalInducedDegree {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : Finset V) (v : V) : ℕ :=\n  (s.filter (G.Adj v)).card\n\ndef kowalGraphTriod {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : Finset V) (o : (s : Set V)) : Prop :=\n  (G.induce (s : Set V)).IsTree ∧ (G.induce (s : Set V)).degree o = 3 ∧\n  (∀ v : (s : Set V), (G.induce (s : Set V)).degree v = 3 → v = o) ∧\n  (s.filter (fun v => kowalInducedDegree G s v = 1)).card = 3\n\ndef kowalGraphTriodSize {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : Finset V) (o : (s : Set V)) (k : ℕ) : Prop :=\n  (∀ v : (s : Set V), (G.induce (s : Set V)).degree v = 1 →\n    k ≤ (G.induce (s : Set V)).dist o v) ∧\n  ∃ v : (s : Set V), (G.induce (s : Set V)).degree v = 1 ∧\n    (G.induce (s : Set V)).dist o v = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $t_G$ be the minimum of $\\operatorname{ecc}_G(T)=\\max_{u\\in V(G)}\\min_{v\\in V(T)} d_G(u,v)$ over induced triods of size $\\mathcal{L}_G$.",
+      "id": "ambient-triod-eccentricity",
+      "lean_fragment": "def kowalGraphTriodEccentricity {V : Type*} (G : SimpleGraph V) (s : Finset V) (k : ℕ) : Prop :=\n  (∀ u : V, ∃ v ∈ s, G.dist u v ≤ k) ∧\n  ∃ u : V, ∀ v ∈ s, k ≤ G.dist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{L}_G$ be the largest size of an induced triod, and let $t_G$ be the minimum of $\\operatorname{ecc}_G(T)=\\max_{u\\in V(G)}\\min_{v\\in V(T)} d_G(u,v)$ over induced triods of size $\\mathcal{L}_G$. Set both parameters to zero when $G$ is a path.",
+      "id": "extremal-triod-parameters",
+      "lean_fragment": "def kowalHasTriodParameters {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (size ecc : ℕ) : Prop :=\n  (∃ s o, kowalGraphTriod G s o ∧ kowalGraphTriodSize G s o size ∧ kowalGraphTriodEccentricity G s ecc) ∧\n  (∀ s o k, kowalGraphTriod G s o → kowalGraphTriodSize G s o k → k ≤ size) ∧\n  (∀ s o k, kowalGraphTriod G s o → kowalGraphTriodSize G s o size → kowalGraphTriodEccentricity G s k →\n    ecc ≤ k)\n\ndef kowalGraphTriodParameters {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (size ecc : ℕ) : Prop :=\n  (size = 0 ∧ ecc = 0 ∧ ¬ ∃ s o, kowalGraphTriod G s o) ∨ kowalHasTriodParameters G size ecc",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cop announces a fixed finite walk and starts at its first index. The robber then chooses a starting vertex. In every round the robber moves first, either staying or moving to a neighbor. The cop can stay or move one index forward or backward within the walk. The cop receives no information about the robber. The robber can use the announced walk, the history of observed cop vertices, and the robber’s own history. The cop’s private walk index and random choices are hidden.",
+      "id": "patrol-and-observable-robber",
+      "lean_fragment": "def kowalGraphMove {V : Type*} (G : SimpleGraph V) (u v : V) : Prop :=\n  u = v ∨ G.Adj u v\n\nabbrev kowalObservedStrategy (V : Type*) := List V → List V → V\n\ndef kowalRobberStep {V : Type*} (σ : kowalObservedStrategy V) (c' : V)\n    (h : List V × List V) : List V × List V :=\n  (c' :: h.1, σ h.1 h.2 :: h.2)\n\ndef kowalHistory {V : Type*} (σ : kowalObservedStrategy V) (c : ℕ → V)\n    (h : List V × List V) : ℕ → List V × List V\n  | 0 => h\n  | t + 1 => kowalRobberStep σ (c (t + 1)) (kowalHistory σ c h t)\n\ndef kowalRobberAt {V : Type*} (σ : kowalObservedStrategy V) (c : ℕ → V)\n    (h : List V × List V) (t : ℕ) : V :=\n  (kowalHistory σ c h t).2.headD (c 0)\n\ndef kowalIndexStep (length i j : ℕ) : Prop :=\n  i ≤ length ∧ j ≤ length ∧ (j = i ∨ j = i + 1 ∨ i = j + 1)\n\ndef kowalLegalStrategyFor {V : Type*} (G : SimpleGraph V) (σ : kowalObservedStrategy V) : Prop :=\n  ∀ (cs rs : List V) (r : V), kowalGraphMove G r (σ cs (r :: rs))\n\ndef kowalFollowsPatrol (length : ℕ) (indices : ℕ → ℕ) : Prop :=\n  indices 0 = 0 ∧ ∀ t, kowalIndexStep length (indices t) (indices (t + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Capture occurs if the graph distance is at most the chosen nonnegative integer radius at placement or after either player’s move.",
+      "id": "capture-checkpoints",
+      "lean_fragment": "def kowalCapturesWithin {V : Type*} (G : SimpleGraph V) (radius : ℕ)\n    (σ : kowalObservedStrategy V) (c : ℕ → V) (r : V) (n : ℕ) : Prop :=\n  G.dist (c 0) r ≤ radius ∨\n    ∃ t < n, let v := kowalRobberAt σ c ([c 0], [r]) (t + 1)\n      G.dist (c t) v ≤ radius ∨ G.dist (c (t + 1)) v ≤ radius",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $\\tilde{\\rho}(G)$ for the minimum capture radius at which the cop can guarantee eventual capture",
+      "id": "sure-capture",
+      "lean_fragment": "def kowalSureAt {V : Type*} (G : SimpleGraph V) (radius : ℕ) : Prop :=\n  ∃ (length : ℕ) (walk : ℕ → V) (indices : ℕ → ℕ),\n    (∀ i < length, G.Adj (walk i) (walk (i + 1))) ∧ kowalFollowsPatrol length indices ∧\n    ∀ σ, kowalLegalStrategyFor G σ → ∀ r,\n      ∃ n, kowalCapturesWithin G radius σ (walk ∘ indices) r n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\tilde{\\rho}_1(G)$ for the minimum radius at which the cop can achieve eventual capture with probability $1$ for each legal robber strategy",
+      "id": "almost-sure-capture",
+      "lean_fragment": "def kowalAlmostSureAt {V : Type*} (G : SimpleGraph V) (radius : ℕ) : Prop :=\n  ∃ (length : ℕ) (walk : ℕ → V),\n    (∀ i < length, G.Adj (walk i) (walk (i + 1))) ∧\n    ∃ (Ω : Type) (m : MeasurableSpace Ω), by\n      letI := m\n      exact ∃ (μ : Measure Ω) (indices : Ω → ℕ → ℕ),\n        IsProbabilityMeasure μ ∧ Measurable indices ∧\n        (∀ ω, kowalFollowsPatrol length (indices ω)) ∧\n        ∀ σ, kowalLegalStrategyFor G σ → ∀ r,\n          ∀ᵐ ω ∂μ, ∃ n, kowalCapturesWithin G radius σ (walk ∘ indices ω) r n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every finite tree $G$ satisfies\n\n$$\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor=\\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\\quad\\Longrightarrow\\quad\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)?$$",
+      "id": "rounded-hypothesis-and-radius-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (size ecc sure almostSure : ℕ),\n    G.IsTree → kowalGraphTriodParameters G size ecc → ecc / 2 = size / 2 →\n    IsLeast {k | kowalSureAt G k} sure → IsLeast {k | kowalAlmostSureAt G k} almostSure →\n    almostSure = sure",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3fa8ee40e0b0915c5481e08ab562dc9f0e5597f6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the legal reversible patrol, the information available to each player, and the two minimum radii. It asks whether the radii agree on every finite tree with equal rounded triod parameters.",
+      "credit": "Wit Kowal posed the question in the opening paragraph of Section Four of the third arXiv version. Trureturing gave the formal counterexample on a nine-vertex tree with four arms of length two.",
+      "motivation": "Kowal identified a class of trees where the rounded triod parameters coincide. Comparing the two minimum capture radii in this class tests whether private randomization can still improve capture.",
+      "statement": "In Kowal’s reversible-patrol game, write $\\tilde{\\rho}(G)$ for the minimum capture radius at which the cop can guarantee eventual capture, and $\\tilde{\\rho}_1(G)$ for the minimum radius at which the cop can achieve eventual capture with probability $1$ for each legal robber strategy. Is it true that every finite tree $G$ satisfies\n\n$$\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor=\\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\\quad\\Longrightarrow\\quad\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)?$$",
+      "title": "Equality of sure and almost-sure capture radii on trees with equal rounded triod parameters"
+    },
+    "zh": {
+      "contribution": "冻结命题给出可逆巡逻的合法走法、双方能观察的信息和两种半径的最小性。它询问每棵取整后三叉树参数相等的有限树是否都有相同的必然与几乎必然捕获半径。",
+      "credit": "Wit Kowal 在 arXiv 预印本第三版的第四节开篇提出原问题。Trureturing 给出了一棵九顶点树的形式化反例，其四条臂各长两条边。",
+      "motivation": "Kowal 对两个三叉树参数分别除以二并向下取整后相等的树提出了比较问题。比较这类树上的两种最小捕获半径，可以检验私有随机性是否仍能降低捕获所需的半径。",
+      "statement": "在 Kowal 的可逆巡逻博弈中，记 $\\tilde{\\rho}(G)$ 为警察必然最终捕获强盗所需的最小半径，记 $\\tilde{\\rho}_1(G)$ 为对每种合法强盗策略都能以概率 $1$ 最终捕获所需的最小半径。每棵有限树 $G$ 都满足下列蕴含吗？\n\n$$\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor=\\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\\quad\\Longrightarrow\\quad\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)$$",
+      "title": "取整后三叉树参数相等的树上两种最小捕获半径的相等性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-212918-7060-KowalReversiblePatrolCaptureRadiiEquality",
+  "review_scope": {
+    "boundary_cases": "A path has no triod and both parameters are zero. Radius zero permits coincidence capture at placement or after a move. The odd-size rounded-equality case remains within the universal statement.",
+    "correspondence": {
+      "conclusion": "The universal claim concludes that the almost-sure minimum radius equals the sure minimum radius for every tree satisfying the rounded condition.",
+      "correspondence": "The frozen English manuscript and both decoded translations express the same conditional equality. The Lean proposition places the rounding condition before the equality and uses separate sure and almost-sure predicates.",
+      "definitions": "The frozen triod definitions follow Sections One and Three. The play predicates follow the reversible-patrol rules in Section One, including the observed history and both capture checkpoints in a round.",
+      "hypotheses": "The domain is finite simple trees. The triod parameters are exact extrema, their halves rounded down agree, and the radii are the least attainable values for the respective notions of capture.",
+      "reviewer": "site-review-3HunWwiBNl2Mk7jPLEUSutVUyx7_1wPI89j7s2N2TFU",
+      "scope": "The review covers Kowal’s Section Four equality question. Section Six separately asks about bound tightness, exact almost-sure radii on trees, and the two radii on other graph classes.",
+      "source_statement": "The opening paragraph of Section Four of Wit Kowal’s third arXiv version asks whether the two minimum capture radii agree for trees with equal rounded triod parameters."
+    },
+    "dependencies": "The target uses Mathlib for finite simple graphs, distance, least elements and probability. The comparison uses Kowal’s fixed source and the two fixed Trureturing declarations for the model and negation.",
+    "domains": "The vertex type is finite with decidable equality and adjacency, and the graph is a simple tree. Radii, indices, distances and triod parameters are natural numbers.",
+    "nonvacuity": "A finite tree has an attainable radius for each notion because its vertices are within a finite distance from any chosen starting cop vertex. The four-arm tree realizes the rounded equality with distinct least radii.",
+    "preparer": "site-publication-3fa8ee40e0b0915c5481e08ab562dc9f0e5597f6",
+    "reviewer": "site-review-3HunWwiBNl2Mk7jPLEUSutVUyx7_1wPI89j7s2N2TFU",
+    "source_sha256": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3",
+    "target_digest": "26ee2a94cc934b22abcb809705d52b4146a1b2b4759bd5fb7d7cdacaf1e350b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wit Kowal"
+    ],
+    "locator": "Section Four, opening paragraph, question on equality of the two minimum capture radii.",
+    "path": "README.md",
+    "prior_credit": "Wit Kowal posed the question in the cited version. Trureturing supplies a formal counterexample on a nine-vertex tree with four arms of length two.",
+    "revision": "3fa8ee40e0b0915c5481e08ab562dc9f0e5597f6",
+    "sha256": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3"
+  },
+  "source_digest": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3",
+  "sources": {
+    "README.md": {
+      "sha256": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\ndef kowalGraphMove {V : Type*} (G : SimpleGraph V) (u v : V) : Prop :=\n  u = v ∨ G.Adj u v\n\nabbrev kowalObservedStrategy (V : Type*) := List V → List V → V\n\ndef kowalRobberStep {V : Type*} (σ : kowalObservedStrategy V) (c' : V)\n    (h : List V × List V) : List V × List V :=\n  (c' :: h.1, σ h.1 h.2 :: h.2)\n\ndef kowalHistory {V : Type*} (σ : kowalObservedStrategy V) (c : ℕ → V)\n    (h : List V × List V) : ℕ → List V × List V\n  | 0 => h\n  | t + 1 => kowalRobberStep σ (c (t + 1)) (kowalHistory σ c h t)\n\ndef kowalRobberAt {V : Type*} (σ : kowalObservedStrategy V) (c : ℕ → V)\n    (h : List V × List V) (t : ℕ) : V :=\n  (kowalHistory σ c h t).2.headD (c 0)\n\ndef kowalIndexStep (length i j : ℕ) : Prop :=\n  i ≤ length ∧ j ≤ length ∧ (j = i ∨ j = i + 1 ∨ i = j + 1)\n\ndef kowalLegalStrategyFor {V : Type*} (G : SimpleGraph V) (σ : kowalObservedStrategy V) : Prop :=\n  ∀ (cs rs : List V) (r : V), kowalGraphMove G r (σ cs (r :: rs))\n\ndef kowalFollowsPatrol (length : ℕ) (indices : ℕ → ℕ) : Prop :=\n  indices 0 = 0 ∧ ∀ t, kowalIndexStep length (indices t) (indices (t + 1))\n\ndef kowalCapturesWithin {V : Type*} (G : SimpleGraph V) (radius : ℕ)\n    (σ : kowalObservedStrategy V) (c : ℕ → V) (r : V) (n : ℕ) : Prop :=\n  G.dist (c 0) r ≤ radius ∨\n    ∃ t < n, let v := kowalRobberAt σ c ([c 0], [r]) (t + 1)\n      G.dist (c t) v ≤ radius ∨ G.dist (c (t + 1)) v ≤ radius\n\ndef kowalSureAt {V : Type*} (G : SimpleGraph V) (radius : ℕ) : Prop :=\n  ∃ (length : ℕ) (walk : ℕ → V) (indices : ℕ → ℕ),\n    (∀ i < length, G.Adj (walk i) (walk (i + 1))) ∧ kowalFollowsPatrol length indices ∧\n    ∀ σ, kowalLegalStrategyFor G σ → ∀ r,\n      ∃ n, kowalCapturesWithin G radius σ (walk ∘ indices) r n\n\ndef kowalAlmostSureAt {V : Type*} (G : SimpleGraph V) (radius : ℕ) : Prop :=\n  ∃ (length : ℕ) (walk : ℕ → V),\n    (∀ i < length, G.Adj (walk i) (walk (i + 1))) ∧\n    ∃ (Ω : Type) (m : MeasurableSpace Ω), by\n      letI := m\n      exact ∃ (μ : Measure Ω) (indices : Ω → ℕ → ℕ),\n        IsProbabilityMeasure μ ∧ Measurable indices ∧\n        (∀ ω, kowalFollowsPatrol length (indices ω)) ∧\n        ∀ σ, kowalLegalStrategyFor G σ → ∀ r,\n          ∀ᵐ ω ∂μ, ∃ n, kowalCapturesWithin G radius σ (walk ∘ indices ω) r n\n\ndef kowalInducedDegree {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : Finset V) (v : V) : ℕ :=\n  (s.filter (G.Adj v)).card\n\ndef kowalGraphTriod {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : Finset V) (o : (s : Set V)) : Prop :=\n  (G.induce (s : Set V)).IsTree ∧ (G.induce (s : Set V)).degree o = 3 ∧\n  (∀ v : (s : Set V), (G.induce (s : Set V)).degree v = 3 → v = o) ∧\n  (s.filter (fun v => kowalInducedDegree G s v = 1)).card = 3\n\ndef kowalGraphTriodSize {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (s : Finset V) (o : (s : Set V)) (k : ℕ) : Prop :=\n  (∀ v : (s : Set V), (G.induce (s : Set V)).degree v = 1 →\n    k ≤ (G.induce (s : Set V)).dist o v) ∧\n  ∃ v : (s : Set V), (G.induce (s : Set V)).degree v = 1 ∧\n    (G.induce (s : Set V)).dist o v = k\n\ndef kowalGraphTriodEccentricity {V : Type*} (G : SimpleGraph V) (s : Finset V) (k : ℕ) : Prop :=\n  (∀ u : V, ∃ v ∈ s, G.dist u v ≤ k) ∧\n  ∃ u : V, ∀ v ∈ s, k ≤ G.dist u v\n\ndef kowalHasTriodParameters {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (size ecc : ℕ) : Prop :=\n  (∃ s o, kowalGraphTriod G s o ∧ kowalGraphTriodSize G s o size ∧ kowalGraphTriodEccentricity G s ecc) ∧\n  (∀ s o k, kowalGraphTriod G s o → kowalGraphTriodSize G s o k → k ≤ size) ∧\n  (∀ s o k, kowalGraphTriod G s o → kowalGraphTriodSize G s o size → kowalGraphTriodEccentricity G s k →\n    ecc ≤ k)\n\ndef kowalGraphTriodParameters {V : Type*} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (size ecc : ℕ) : Prop :=\n  (size = 0 ∧ ecc = 0 ∧ ¬ ∃ s o, kowalGraphTriod G s o) ∨ kowalHasTriodParameters G size ecc\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (size ecc sure almostSure : ℕ),\n    G.IsTree → kowalGraphTriodParameters G size ecc → ecc / 2 = size / 2 →\n    IsLeast {k | kowalSureAt G k} sure → IsLeast {k | kowalAlmostSureAt G k} almostSure →\n    almostSure = sure\n",
+    "state": "preparing",
+    "target_digest": "26ee2a94cc934b22abcb809705d52b4146a1b2b4759bd5fb7d7cdacaf1e350b4"
+  },
+  "target_id": "proposition"
+}
