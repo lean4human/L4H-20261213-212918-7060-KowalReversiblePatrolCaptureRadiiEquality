@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-212918-7060-KowalReversiblePatrolCaptureRadiiEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "26ee2a94cc934b22abcb809705d52b4146a1b2b4759bd5fb7d7cdacaf1e350b4",
+      "source": {
+        "revision": "3fa8ee40e0b0915c5481e08ab562dc9f0e5597f6",
+        "path": "README.md",
+        "sha256": "bcbba8a354fb5e00e32fd6650d20a76e77b32bf2a259b64617b9cdcd84cc6bf3",
+        "authors": [
+          "Wit Kowal"
+        ],
+        "locator": "Section Four, opening paragraph, question on equality of the two minimum capture radii.",
+        "prior_credit": "Wit Kowal posed the question in the cited version. Trureturing supplies a formal counterexample on a nine-vertex tree with four arms of length two."
+      },
+      "reading": {
+        "en": {
+          "statement": "In Kowal’s reversible-patrol game, write $\\tilde{\\rho}(G)$ for the minimum capture radius at which the cop can guarantee eventual capture, and $\\tilde{\\rho}_1(G)$ for the minimum radius at which the cop can achieve eventual capture with probability $1$ for each legal robber strategy. Is it true that every finite tree $G$ satisfies\n\n$$\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor=\\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\\quad\\Longrightarrow\\quad\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)?$$",
+          "title": "Equality of sure and almost-sure capture radii on trees with equal rounded triod parameters",
+          "value": "The question tests whether the rounded triod parameters determine when private randomization can lower the minimum capture radius on a tree."
+        },
+        "zh": {
+          "statement": "在 Kowal 的可逆巡逻博弈中，记 $\\tilde{\\rho}(G)$ 为警察必然最终捕获强盗所需的最小半径，记 $\\tilde{\\rho}_1(G)$ 为对每种合法强盗策略都能以概率 $1$ 最终捕获所需的最小半径。每棵有限树 $G$ 都满足下列蕴含吗？\n\n$$\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor=\\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\\quad\\Longrightarrow\\quad\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)$$",
+          "title": "取整后三叉树参数相等的树上两种最小捕获半径的相等性",
+          "value": "此题检验取整后的三叉树参数能否判定私有随机性何时会降低树上的最小捕获半径。"
+        }
+      }
+    }
+  }
 }
