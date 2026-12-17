@@ -211,7 +211,7 @@ private instance : IsProbabilityMeasure kowalLaw := by
 private def trialCylinder {n : ℕ} (w : Fin n → KowalChoice) : Set (ℕ → KowalChoice) :=
   (↑(Finset.range n) : Set ℕ).pi (fun i => if hi : i < n then {w ⟨i, hi⟩} else Set.univ)
 
-private theorem mem_cylinder {n : ℕ} (w : Fin n → KowalChoice) (ω : ℕ → KowalChoice) :
+private theorem kowal_trial_mem_cylinder {n : ℕ} (w : Fin n → KowalChoice) (ω : ℕ → KowalChoice) :
     ω ∈ trialCylinder w ↔ (fun i : Fin n => ω i.val) = w := by
   constructor
   · intro h
@@ -247,7 +247,7 @@ private theorem survival_event_eq (σ : KowalStrategy) (h : List KowalVertex × 
     TrialSurvivalEvent σ h n = ⋃ w ∈ goodTrialPrefixes σ h n, trialCylinder w := by
   classical
   ext ω
-  simp only [TrialSurvivalEvent, Set.mem_ofPred_eq, Set.mem_iUnion, mem_cylinder,
+  simp only [TrialSurvivalEvent, Set.mem_ofPred_eq, Set.mem_iUnion, kowal_trial_mem_cylinder,
     goodTrialPrefixes, Finset.mem_filter_univ]
   constructor
   · intro hw
