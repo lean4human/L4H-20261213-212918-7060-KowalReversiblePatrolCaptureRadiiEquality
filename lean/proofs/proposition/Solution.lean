@@ -1,4 +1,4 @@
-6f26302efe1eebff1dffa3247566146fd76a0698
+-- trureturing-ref: 6f26302efe1eebff1dffa3247566146fd76a0698
 import Target
 import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.UniformOn
@@ -363,7 +363,7 @@ private theorem collisionTrials_iff (σ : KowalStrategy) (hσ : LegalStrategy σ
     rw [CollisionTrials, SurvivesTrials, SurvivesTrial, collision_iff σ hσ _ _ hn,
       ih _ (by simp [kowalHistory, kowalRobberStep]), not_and_or]
 
-/-- Capture by the end of the first `n` trials, within `10 + 16 * n` cop moves.
+/-- Capture before completion of the first `n` trials, within `10 + 16 * n` cop moves.
 The history includes the initial placement and every move of both players. -/
 private def CapturedThrough (σ : KowalStrategy) (r : KowalVertex) (n : ℕ) (ω : ℕ → KowalChoice) : Prop :=
   r = kowalPatrol 0 ∨ Collision σ initialCop (initialHistory r) 10 ∨
